@@ -186,7 +186,7 @@ class DataLoader:
         return rdf
 
     def load_bowling_csv(path: str) -> ps.DataFrame:
-        data = ps.read_csv(path, schema=DataLoader.ingest_schema)
+        data = ps.read_csv(path, schema=DataLoader.ingest_schema, missing_columns='insert')
         data = data.with_columns(
             ps.col("date").str.to_datetime("%m-%d-%Y").cast(ps.Date).alias("date"),
         )
