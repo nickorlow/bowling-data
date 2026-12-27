@@ -201,7 +201,7 @@ class Calculations:
         return pr_df
 
     def get_bowler_stats(self, df) -> ps.DataFrame:
-        win_counts = self.individual_games.group_by("winner").count()
+        win_counts = self.individual_games.group_by("winner").len()
         stats_df = (
             df.sort("score")
             .group_by("bowler")
