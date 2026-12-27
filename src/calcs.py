@@ -218,7 +218,7 @@ class Calculations:
             )
             .sort("bowler")
             .join(win_counts, how="left", left_on="bowler", right_on="winner")
-            .rename({"count": "total_wins"})
+            .rename({"len": "total_wins"})
             .with_columns(
                 (1.96 * (ps.col("std") / ps.col("num_ranked_games").sqrt())).alias(
                     "conf_int_95%"
